@@ -8,8 +8,9 @@ runtime pieces needed to build bare-metal and XOS code without Cadence's tools.
 
 The CSK6's HiFi4 DSP is normally programmed with Cadence's licensed compiler
 (xt-clang). This project builds firmware for it with free tools instead; it is
-what builds the open DSP audio firmware of the c62 radio
-([c62dsp](https://github.com/EA5JQP/c62dsp)).
+what builds the open DSP audio firmware of the Retevis C62 radio
+([csk6-dsp-fw](https://github.com/OpenRTX/csk6-dsp-fw)), OpenRTX's audio path on
+CSK6 radios.
 
 1. **Upstream GNU tools.** `build.sh` builds GCC, binutils and newlib with
    crosstool-NG in a container. Nothing is downloaded from Cadence.
