@@ -43,6 +43,21 @@ it) or built with xt-clang and linked in.
 
 The toolchain ends up in `x-tools/xtensa-venus-elf/`.
 
+### Releases
+
+`.github/workflows/release.yml` builds the toolchain on GitHub and packs it with
+`package.sh`: a tag `v*` publishes
+`xtensa-gcc-venus-<tag>-linux-x86_64.tar.xz` and its SHA-256 as a release; a
+manual run keeps them as the run's artifact. The tarball has this repository's
+layout (`x-tools/xtensa-venus-elf/` plus `cadence/`, `compat/`, `cmake/`,
+`hwfp/`), so its top directory works as `XTENSA_GCC_VENUS`.
+
+The build is pinned so that the same commit gives the same toolchain: the
+Ubuntu base image by digest, its packages by an Ubuntu snapshot date
+(`APT_SNAPSHOT` in `Containerfile`), crosstool-NG by commit, and the
+sources by crosstool-NG's checksums. `package.sh` makes the tarball depend only
+on the files (sorted names, fixed owners, permissions and time stamps).
+
 ## Use
 
 - Compile with `-mlongcalls -isystem compat -isystem cadence` (`compat` first).
@@ -168,7 +183,7 @@ no FE_INVALID on NaN (`pr91323`; upstream GCC emits LTGT as a quiet
 | `patches/isl/` | ISL: built for generic x86-64, not for the build machine's CPU | MIT |
 | `tests/` | FPU tests, GCC testsuite harness | GPL-3.0-or-later |
 | `hwfp/` | FPU helpers | GPL-3.0-or-later; tanh/sigmoid from Opus, BSD-3-Clause (`LICENSES/BSD-3-Clause-Opus.txt`) |
-| `build.sh`, `defconfig`, `Containerfile`, `cmake/` | Build files | GPL-3.0-or-later |
+| `build.sh`, `package.sh`, `defconfig`, `Containerfile`, `cmake/`, `.github/` | Build and release files | GPL-3.0-or-later |
 
 Changed from Cadence's originals: `cadence/xtensa/config/system.h` selects newlib
 as the C library.
