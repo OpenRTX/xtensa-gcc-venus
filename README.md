@@ -165,6 +165,7 @@ no FE_INVALID on NaN (`pr91323`; upstream GCC emits LTGT as a quiet
 | `cadence/hal-src/` | Cadence HAL sources | MIT (notice in each file) |
 | `compat/` | Replacements for the TIE intrinsic headers and two Cadence headers that can't be redistributed | GPL-3.0-or-later |
 | `patches/gcc/` | GCC changes: HiFi4 FPU support | GPL-3.0-or-later |
+| `patches/isl/` | ISL: built for generic x86-64, not for the build machine's CPU | MIT |
 | `tests/` | FPU tests, GCC testsuite harness | GPL-3.0-or-later |
 | `hwfp/` | FPU helpers | GPL-3.0-or-later; tanh/sigmoid from Opus, BSD-3-Clause (`LICENSES/BSD-3-Clause-Opus.txt`) |
 | `build.sh`, `defconfig`, `Containerfile`, `cmake/` | Build files | GPL-3.0-or-later |

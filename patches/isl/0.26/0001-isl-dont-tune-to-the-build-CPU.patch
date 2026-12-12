@@ -1,0 +1,24 @@
+isl: don't tune the build to the build machine's CPU
+
+ISL's configure (AX_CC_MAXOPT, AX_GCC_ARCHFLAG) reads the build
+machine's CPU and compiles ISL with -march=<that CPU>. GCC links ISL
+into cc1, lto1 and lto-dump, so the toolchain depended on the machine
+that built it: two CI builds of the same commit gave different
+compilers, and one built on a newer CPU could fail on an older one.
+Default to --without-gcc-arch, so ISL is built for generic x86-64 like
+the rest of the toolchain.
+
+SPDX-FileCopyrightText: 2026 ea5jqp
+SPDX-License-Identifier: MIT
+
+--- a/configure
++++ b/configure
+@@ -7910,7 +7910,7 @@
+ then :
+   withval=$with_gcc_arch; ax_gcc_arch=$withval
+ else $as_nop
+-  ax_gcc_arch=yes
++  ax_gcc_arch=no
+ fi
+ 
+ 
